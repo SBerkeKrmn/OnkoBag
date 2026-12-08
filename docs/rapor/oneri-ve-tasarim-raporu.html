@@ -94,7 +94,7 @@ code { font-family: Consolas, monospace; font-size: 9pt; background: #f4f2f8; pa
   <h3 style="margin-top:22pt">Özet</h3>
   <p>Kanser tanısı, tıbbi tedavinin yanında belirsizlik, kaygı ve yalnızlık duygusunu da beraberinde getirir. Hastaların gündelik sorularına (ilk kürden sonra neler hissedileceği, yan etkilerle nasıl başa çıkılacağı, tedavi sonrası hayatın nasıl olduğu) en inandırıcı cevabı, aynı tanıyı almış ve süreci atlatmış kişiler verebilir. Ancak bugün bu bağ çoğunlukla tesadüfe kalmaktadır: genel sosyal medya grupları kanser türüne göre ayrışmaz, kimin aktif tedavide kimin iyileşmiş olduğu belli değildir ve yanlış sağlık bilgisine ve tacize karşı moderasyon zayıftır.</p>
   <p>OnkoBağ bu boşluğu dolduran bir mobil uygulamadır. Kullanıcı kayıt sırasında kanser türünü ve durumunu (aktif tedavide / iyileşen) seçer; uygulama onu o türe ait canlı sohbet odasına yerleştirir, aynı türü atlatmış kişileri önerir ve gönderi, yorum ve birebir mesajlaşma imkânı sunar. Moderatör onaylı “iyileşen” rozeti, şikayet ve engelleme mekanizmaları, kendine zarar verme bildirimlerinin önceliklendirilmesi ve KVKK ilkelerine göre tasarlanmış veri modeli projenin özgün yönlerini oluşturur.</p>
-  <p>Bu raporda problem ve motivasyon, ilgili literatür ve benzer sistemlerle karşılaştırma, işlevsel ve işlevsel olmayan gereksinimler, mimari ve veri modeli, BIL402 sonuna kadar uzanan proje planı ve bu dönem edinilen teknik deneyimler sunulmaktadır. Rapor tarihi itibarıyla sistemin backend’i bulutta çalışmakta, Android test sürümü (APK) gönüllü kullanıcılara dağıtılmakta ve 107 otomatik entegrasyon testi başarıyla geçmektedir.</p>
+  <p>Bu raporda problem ve motivasyon, ilgili literatür ve benzer sistemlerle karşılaştırma, işlevsel ve işlevsel olmayan gereksinimler, mimari ve veri modeli, BIL402 sonuna kadar uzanan proje planı ve bu dönem edinilen teknik deneyimler sunulmaktadır. Rapor tarihi itibarıyla sistemin backend’i bulutta çalışmakta, Android test sürümü (APK) test kullanıcılarıyla paylaşılmakta ve 107 otomatik entegrasyon testi başarıyla geçmektedir.</p>
   <p><b>Anahtar kelimeler:</b> akran desteği, psiko-onkoloji, mobil sağlık (mHealth), çevrim içi destek topluluğu, React Native, gerçek zamanlı mesajlaşma, KVKK.</p>
 </section>
 
@@ -102,25 +102,25 @@ code { font-family: Consolas, monospace; font-size: 9pt; background: #f4f2f8; pa
 <section>
   <h2>1. Problem Tanımı ve Motivasyon</h2>
   <h3>1.1 Bağlam</h3>
-  <p>Dünya genelinde 2022 yılında yaklaşık 20 milyon yeni kanser vakası ve 9,7 milyon kanser kaynaklı ölüm tahmin edilmektedir [1]. Erken tanı ve tedavideki ilerlemeler sayesinde kanseri atlatan kişilerin sayısı her yıl artmakta, bu da hem tedavideki hastalar hem de iyileşenlerden oluşan büyük bir topluluk ortaya çıkarmaktadır. Onkoloji hastalarında depresyon, kaygı ve uyum bozukluğu yaygındır; 94 çalışmayı kapsayan bir meta-analiz bu tabloların önemli bir hasta kesiminde görüldüğünü ortaya koymuştur [2]. Psikososyal destek bu nedenle tedavinin tamamlayıcı bir parçası olarak kabul edilmektedir.</p>
-  <p>Akran desteği, benzer bir sağlık deneyimini yaşamış kişilerin birbirine duygusal, bilgisel ve pratik destek sağlamasıdır. Kanser bağlamındaki sistematik derlemeler, akran desteği programlarının hastalar tarafından değerli bulunduğunu ve özellikle “benim gibi birini görmek” etkisinin umut ve baş etme becerisi üzerinde olumlu katkısı olduğunu raporlamaktadır [3][4][5]. Çevrim içi ortamlar bu desteği coğrafi ve fiziksel engellerden bağımsız hâle getirir; ancak etkinin büyüklüğü ve güvenliği büyük ölçüde topluluğun nasıl tasarlandığına ve yönetildiğine bağlıdır [6][7].</p>
+  <p>GLOBOCAN 2022 tahminlerine göre dünyada 2022 yılında 20 milyona yakın yeni kanser vakası görülmüş ve 9,7 milyon kişi kanser nedeniyle hayatını kaybetmiştir; tahminler, yaşam boyunca yaklaşık her beş kişiden birinin kansere yakalandığını göstermektedir [1]. Kanser tanısı psikolojik yükü de beraberinde getirir: 70 çalışmayı ve 10.071 kişiyi kapsayan onkoloji ve hematoloji ortamlarına ilişkin meta-analiz verilerine göre hastalarda depresyon yaygınlığı %16,3, uyum bozukluğu %19,4 ve anksiyete bozukluğu %10,3 olarak hesaplanmıştır [2].</p>
+  <p>Akran desteği, benzer bir sağlık deneyimini yaşamış kişilerin birbirine destek sağlamasıdır. Kanser hastalarına yönelik akran desteği programlarını inceleyen derlemeler, katılımcıların bu programlardan yüksek düzeyde memnun olduğunu ve programların bilgisel, duygusal ve pratik faydalar sağladığını raporlamaktadır; bununla birlikte psikososyal etkiye dair kanıtlar karışıktır ve çalışmaların yöntemsel kalitesinin artırılması gerektiği vurgulanmaktadır [3][4]. Çevrim içi topluluklar ise bu desteği fiziksel ve coğrafi engellerden bağımsız hâle getirmektedir [5][6].</p>
 
   <h3>1.2 Problem</h3>
-  <p>Türkiye’de kanser tanısı alan bir kişinin aynı türü atlatmış biriyle tanışması büyük ölçüde tesadüfe bağlıdır: hastane koridorunda karşılaşılan biri, bir akrabanın tanıdığı ya da genel amaçlı sosyal medya grupları. Mevcut seçeneklerin temel eksiklikleri şunlardır:</p>
+  <p>Projenin çıkış noktası şu gözlemdir: kanser tanısı alan bir kişinin aynı türü atlatmış biriyle tanışması çoğu zaman tesadüfe bağlıdır; hastanede karşılaşılan biri, bir tanıdığın tanıdığı ya da genel amaçlı sosyal medya grupları bu bağı kurmanın başlıca yollarıdır. Bu yolların eksiklikleri şunlardır:</p>
   <ul>
-    <li><b>Türe göre ayrışma yok:</b> Genel gruplarda meme kanseri tedavisindeki biriyle lösemi tedavisindeki birinin deneyimleri karışır; kişi kendi durumuna uygun bilgiyi bulmakta zorlanır.</li>
+    <li><b>Türe göre ayrışma yok:</b> Genel gruplarda farklı kanser türlerindeki kişilerin deneyimleri bir aradadır; kişi kendi durumuna uygun deneyimi bulmakta zorlanır.</li>
     <li><b>Rol belirsizliği:</b> Kimin aktif tedavide, kimin iyileşmiş olduğu belli değildir. Hasta, deneyimini paylaşmaya gönüllü iyileşen kişileri bulamaz; iyileşenler de kendilerine ihtiyaç duyan hastalara ulaşamaz.</li>
-    <li><b>Yanlış bilgi ve güvenlik:</b> Sağlıkla ilgili yanlış bilgi sosyal medyada yaygındır [8][9]; kırılgan bir kullanıcı kitlesinde taciz, dolandırıcılık (“mucize tedavi” satışı) ve kendine zarar verme riskine karşı etkin moderasyon gerekir.</li>
-    <li><b>Mahremiyet:</b> Sağlık verisi 6698 sayılı KVKK kapsamında özel nitelikli kişisel veridir [10]. Genel platformlarda kullanıcının gerçek kimliğiyle hastalığını ifşa etmesi gerekebilir.</li>
+    <li><b>Yanlış bilgi ve güvenlik:</b> Sosyal medyada sağlıkla ilgili yanlış bilgi yaygındır ve kanser bu konuların arasındadır [7][8]. Kırılgan bir kullanıcı kitlesinde taciz, yanıltıcı tedavi önerileri ve kendine zarar verme riskine karşı moderasyon gerekir.</li>
+    <li><b>Mahremiyet:</b> Sağlık verisi 6698 sayılı KVKK kapsamında özel nitelikli kişisel veridir [9]. Genel platformlarda kullanıcı, hastalığını gerçek kimliğiyle paylaşmak zorunda kalabilir.</li>
   </ul>
 
   <h3>1.3 Motivasyon ve hedef</h3>
-  <p>Projenin amacı, kanser hastalarını aynı türü atlatmış kişilerle <b>takma adla</b>, <b>türe özgü topluluklar</b> içinde ve <b>güçlü moderasyon</b> altında buluşturan, Türkçe ve KVKK uyumlu bir mobil uygulama geliştirmektir. Uygulama tıbbi tavsiye vermez; deneyim paylaşımı ve duygusal destek için tasarlanmıştır. Başarı ölçütleri şunlardır:</p>
+  <p>Projenin amacı, kanser hastalarını aynı türü atlatmış kişilerle <b>takma adla</b>, <b>türe özgü topluluklar</b> içinde ve <b>moderasyon</b> altında buluşturan, Türkçe ve KVKK’ya uygun bir mobil uygulama geliştirmektir. Uygulama tıbbi tavsiye vermez; deneyim paylaşımı ve duygusal destek için tasarlanmıştır. Başarı ölçütleri şunlardır:</p>
   <ol>
-    <li>Kullanıcının kayıttan sonraki ilk dakikalarda kendi kanser türünün sohbet odasına girebilmesi ve iyileşen önerileri görebilmesi.</li>
-    <li>Gerçek zamanlı grup sohbeti, birebir mesajlaşma ve gönderi/yorum akışının mobil cihazlarda sorunsuz çalışması.</li>
-    <li>Şikayet edilen içeriğin moderatör tarafından uygulama içinden incelenip gizlenebilmesi; kendine zarar verme bildirimlerinin önceliklendirilmesi.</li>
-    <li>Uygulamanın App Store ve Google Play kullanıcı içeriği politikalarına [12][13] ve KVKK’ya uygun olması.</li>
+    <li>Kullanıcının kayıttan hemen sonra kendi kanser türünün sohbet odasına girebilmesi ve iyileşen önerilerini görebilmesi.</li>
+    <li>Gerçek zamanlı grup sohbeti, birebir mesajlaşma ve gönderi/yorum akışının mobil cihazda çalışması.</li>
+    <li>Şikayet edilen içeriğin moderatör tarafından uygulama içinden incelenip gizlenebilmesi; kendine zarar verme şikayetlerinin moderatörlere anında iletilmesi.</li>
+    <li>Uygulamanın App Store ve Google Play kullanıcı içeriği ve hesap silme kurallarına [11][12] ve KVKK’ya uygun tasarlanması.</li>
   </ol>
 </section>
 
@@ -128,33 +128,33 @@ code { font-family: Consolas, monospace; font-size: 9pt; background: #f4f2f8; pa
 <section class="cont">
   <h2>2. Literatür ve Benzer Sistemler</h2>
   <h3>2.1 Akran desteğinin etkinliği</h3>
-  <p>Dunn ve arkadaşları [5], kanser bağlamındaki akran desteği modellerini (birebir eşleşme, yüz yüze grup, telefon ve çevrim içi) sınıflandırmış ve en çok kabul gören modelin, eğitilmiş bir iyileşen ile yeni tanı almış bir hastanın birebir eşleştirilmesi olduğunu belirtmiştir. Campbell ve arkadaşları [4] akran desteği programlarını değerlendiren çalışmaları incelemiş; katılımcıların yüksek memnuniyet bildirdiğini, ancak programların biçimine göre etkinin değiştiğini ve birebir modellerin öne çıktığını vurgulamıştır. Hoey ve arkadaşlarının [3] sistematik derlemesi, grup ve birebir modellerin her ikisinin de faydalı olabileceğini, ancak etkinin kişinin ihtiyacıyla eşleşmeye bağlı olduğunu göstermiştir. Bu bulgular, OnkoBağ’da hem grup (türe özgü sohbet odası) hem de birebir (iyileşen önerisi ve özel mesaj) modelinin birlikte sunulmasının temel gerekçesidir.</p>
+  <p>Campbell ve arkadaşları [4], son 20 yılda yayımlanmış ve gönüllüler tarafından yürütülen 17 kanser akran desteği programının değerlendirme çalışmalarını sistematik olarak incelemiştir. Çalışmaların bilimsel kalitesi orta düzeydedir (çoğunda kuramsal çerçeve, yeterli program tanımı ve geçerli ölçme araçları eksiktir); buna rağmen programların tutarlı biçimde bilgisel, duygusal ve araçsal (pratik) faydalar sağladığı görülmüştür. Hoey ve arkadaşları [3], 1980–2007 arasında yayımlanmış 43 çalışmayı inceleyerek beş akran desteği modeli tanımlamıştır: birebir yüz yüze, birebir telefon, yüz yüze grup, telefonla grup ve internet üzerinden grup. Çalışmalar programlardan yüksek memnuniyet bildirmekle birlikte psikososyal faydaya ilişkin kanıtlar karışıktır; yazarlar akran desteği sunulurken <i>birebir yüz yüze</i> ve <i>internet üzerinden grup</i> modellerine öncelik verilmesini önermektedir. OnkoBağ’da internet üzerinden grup desteği (türe özgü sohbet odaları ve gönderiler) ile birebir desteğin (iyileşen önerisi ve özel mesaj) birlikte sunulması bu öneriye dayanmaktadır.</p>
 
   <h3>2.2 Çevrim içi sağlık toplulukları</h3>
-  <p>Eysenbach ve arkadaşları [6], sağlıkla ilgili sanal toplulukların etkilerini inceleyen sistematik derlemede topluluk desteğinin tek başına uygulandığı durumlara ilişkin kanıtın sınırlı olduğunu, bu nedenle tasarım ve değerlendirmenin dikkatle yapılması gerektiğini belirtmiştir. Meier ve arkadaşları [7], kanser e-posta listelerinde iyileşenlerin hastalara nasıl destek verdiğini incelemiş; iyileşenlerin en çok tedavi süreci, yan etkiler ve sağlık sistemiyle iletişim konularında bilgi ve deneyim paylaştığını göstermiştir. Ziebland ve Wyke [11], internette deneyim paylaşımının kişilerin sağlığını bilgi bulma, duygusal destek, sağlık hizmetlerini kullanma ve davranış değiştirme gibi yollarla etkileyebileceğini tartışmıştır. Bu çalışmalar, OnkoBağ’daki gönderi kategorilerinin (deneyim, soru, yan etkiler, beslenme, motivasyon vb.) belirlenmesinde yol gösterici olmuştur.</p>
+  <p>Eysenbach ve arkadaşları [5], sağlıkla ilgili sanal toplulukları ve elektronik destek gruplarını değerlendiren 38 çalışmayı incelemiştir. Yalnızca altı çalışma “saf” akrandan akrana toplulukları değerlendirmiş, ölçülen sonuçların çoğunda (depresyon, sosyal destek) etki görülmemiştir; sanal toplulukların zarar verdiğine dair bir kanıt da bulunmamıştır. Yazarlar, internette moderasyonsuz grupların çokluğu nedeniyle bu grupların hangi koşullarda ve kimin için etkili olduğunun araştırılması gerektiğini belirtmiştir. Meier ve arkadaşları [6], 10 kanser e-posta listesindeki mesajları incelemiş; üyelerin destek istemekten çok destek sunduğunu, iyileşenlerin mesajlarında en sık konuların tedavi bilgisi ve sağlık profesyonelleriyle iletişim olduğunu, liste yöneticilerinin tartışmaları saygılı ve konu odaklı tutmak için aktif rol üstlendiğini göstermiştir. Ziebland ve Wyke [10], başkalarının deneyimlerini çevrim içi okumanın sağlığı etkileyebileceği yedi alan tanımlamıştır: bilgi bulma, destek hissetme, ilişkileri sürdürme, davranışı etkileme, sağlık hizmetlerini deneyimleme, hikâyeyi anlatmayı öğrenme ve hastalığı görselleştirme. Bu bulgular OnkoBağ’da gönderi kategorilerinin (soru, deneyim, tedavi süreci, yan etkiler, motivasyon, günlük yaşam) ve moderatör rolünün tasarımında dikkate alınmıştır.</p>
 
   <h3>2.3 Yanlış bilgi ve güvenlik</h3>
-  <p>Suarez-Lledo ve Alvarez-Galvez [9], sosyal medyada sağlık konusundaki yanlış bilginin yaygınlığını sistematik olarak incelemiş ve özellikle kanser tedavileri gibi konularda yanlış bilginin belirgin bir sorun olduğunu raporlamıştır. Chou ve arkadaşları [8], sağlıkla ilgili yanlış bilgiyle mücadelede platform tasarımının ve moderasyonun rolünü vurgulamıştır. OnkoBağ bu nedenle (i) tıbbi tavsiye verilmediğini açıkça belirten bir kullanım çerçevesi, (ii) “yanlış sağlık bilgisi” şikayet nedeni ve (iii) moderatör işlem kayıtları içeren bir moderasyon sistemi içerir.</p>
+  <p>Suarez-Lledo ve Alvarez-Galvez [8], sosyal medyadaki sağlık yanlış bilgisini inceleyen 69 çalışmayı derlemiştir. Hastalıklara (bulaşıcı olmayan hastalıklar ve salgınlar) odaklanan çalışmalarda yanlış bilgi oranı orta düzeyde (%40) bulunmuş ve bu durumun özellikle kanser konusunda belirgin olduğu raporlanmıştır. Chou ve arkadaşları [7] da sosyal medyadaki sağlık yanlış bilgisiyle mücadele edilmesi gerektiğine dikkat çekmiştir. OnkoBağ bu nedenle (i) tıbbi tavsiye verilmediğini ve tedavi kararlarının hekimle alınması gerektiğini belirten uyarılar, (ii) “yanlış / tehlikeli tıbbi bilgi” şikayet nedeni ve (iii) işlemleri kayıt altına alınan bir moderasyon sistemi içerir.</p>
 
-  <h3>2.4 Mevzuat ve platform gereksinimleri</h3>
-  <p>6698 sayılı KVKK [10], sağlık verisini özel nitelikli kişisel veri olarak tanımlar ve işlenmesini açık rıza veya kanunda sayılan sınırlı hâllere bağlar. Apple App Store İnceleme Yönergeleri [12] kullanıcı tarafından oluşturulan içerik barındıran uygulamalardan içerik filtreleme, şikayet, kullanıcı engelleme ve iletişim bilgisi şartlarını; ayrıca hesap oluşturulabilen uygulamalarda uygulama içinden hesap silmeyi talep eder. Google Play geliştirici politikaları [13] da benzer kullanıcı içeriği ve hesap silme şartları getirir. Mobil güvenlik açısından OWASP Mobile Top 10 [14] referans alınmıştır.</p>
+  <h3>2.4 Mevzuat ve platform kuralları</h3>
+  <p>6698 sayılı KVKK [9], sağlık verisini özel nitelikli kişisel veri olarak tanımlar ve bu verinin işlenmesini açık rıza veya kanunda sayılan hâllere bağlar. Apple App Store İnceleme Yönergeleri [11], kullanıcıların içerik oluşturduğu uygulamalarda uygunsuz içeriği filtreleme yöntemi, şikayet mekanizması, kullanıcı engelleme ve iletişim bilgisi bulunmasını; hesap oluşturulabilen uygulamalarda ise hesabın uygulama içinden silinebilmesini şart koşar. Google Play geliştirici politikaları [12] da kullanıcı içeriği ve hesap silme konusunda benzer şartlar içerir. Mobil güvenlik konusunda OWASP Mobile Top 10 [13] kaynak olarak kullanılmaktadır.</p>
 
   <h3>2.5 Benzer sistemlerle karşılaştırma</h3>
-  <p>Aşağıdaki tablo, kanser hastalarına akran desteği sunan bilinen platformlarla OnkoBağ’ı karşılaştırmaktadır. Değerlendirme, ilgili platformların kamuya açık tanıtım sayfalarına [15]–[18] dayanmaktadır; platformlar zamanla değiştiğinden tablo Aralık 2026 itibarıyla geçerlidir.</p>
+  <p>Aşağıdaki tabloda kanser hastalarına akran desteği sunan üç platform OnkoBağ ile karşılaştırılmıştır. Tablo yalnızca platformların kendi tanıtım sayfalarında yazan bilgilere dayanır [14][15][16] (erişim: 8 Aralık 2026). Bu sayfalarda bilgi bulunmayan özellikler “belirtilmemiş” olarak gösterilmiştir; bu, özelliğin olmadığı anlamına gelmez.</p>
   <table>
-    <tr><th style="width:24%">Özellik</th><th>Imerman Angels [15]</th><th>ACS Cancer Survivors Network [16]</th><th>Belong.life [17]</th><th>Macmillan Online Community [18]</th><th>OnkoBağ</th></tr>
-    <tr><td>Platform türü</td><td>Hizmet (personel aracılığıyla eşleşme)</td><td>Web forumu</td><td>Mobil uygulama + web</td><td>Web forumu</td><td>Mobil uygulama (Android, iOS)</td></tr>
-    <tr><td>Kanser türüne göre topluluk</td><td class="c part">Eşleşmede kullanılır</td><td class="c yes">Var</td><td class="c yes">Var</td><td class="c yes">Var</td><td class="c yes">Var (24 tür)</td></tr>
-    <tr><td>Hasta–iyileşen birebir eşleşme</td><td class="c yes">Var (temel hizmet)</td><td class="c no">Yok</td><td class="c part">Kısmen</td><td class="c part">Kısmen (“buddy” benzeri)</td><td class="c yes">Var (otomatik öneri)</td></tr>
-    <tr><td>Gerçek zamanlı grup sohbeti</td><td class="c no">Yok</td><td class="c part">Kısmen</td><td class="c part">Kısmen</td><td class="c no">Yok</td><td class="c yes">Var (Socket.io odaları)</td></tr>
-    <tr><td>Birebir özel mesaj</td><td class="c part">Platform dışında</td><td class="c yes">Var</td><td class="c yes">Var</td><td class="c yes">Var</td><td class="c yes">Var (izin ayarlı)</td></tr>
-    <tr><td>Doğrulanmış iyileşen rozeti</td><td class="c part">Mentorlar eğitimli</td><td class="c no">Yok</td><td class="c no">Yok</td><td class="c no">Yok</td><td class="c yes">Var (moderatör onayı)</td></tr>
-    <tr><td>Uzman (hekim) desteği</td><td class="c no">Yok</td><td class="c no">Yok</td><td class="c yes">Var</td><td class="c yes">Var (uzman forumları)</td><td class="c no">Kapsam dışı (tıbbi tavsiye verilmez)</td></tr>
-    <tr><td>Türkçe arayüz ve KVKK</td><td class="c no">Hayır</td><td class="c no">Hayır</td><td class="c no">Hayır</td><td class="c no">Hayır</td><td class="c yes">Evet</td></tr>
-    <tr><td>Takma adla katılım</td><td class="c part">—</td><td class="c yes">Var</td><td class="c yes">Var</td><td class="c yes">Var</td><td class="c yes">Var (gerçek ad zorunlu değil)</td></tr>
+    <tr><th style="width:20%">Özellik</th><th>Imerman Angels [14]</th><th>Inspire [15]</th><th>Smart Patients [16]</th><th>OnkoBağ</th></tr>
+    <tr><td>Model</td><td>Birebir mentor eşleştirme hizmeti; eşleştirmeyi algoritma değil personel yapar</td><td>Hasta ve yakınları için çevrim içi sağlık topluluğu</td><td>Hasta ve aileleri için çevrim içi topluluk</td><td>Mobil uygulama: türe özgü topluluk + birebir iletişim</td></tr>
+    <tr><td>Kanser türüne göre ayrım</td><td>Eşleştirmede kanser türü, yaş, cinsiyet ve deneyim dikkate alınır</td><td>Hastalığa özgü topluluklar (ör. akciğer kanseri, yumurtalık kanseri)</td><td>100’den fazla hastalığa özgü topluluk (ör. meme, böbrek kanseri)</td><td>24 kanser türü için ayrı oda ve akış</td></tr>
+    <tr><td>Birebir iletişim</td><td>Platform dışında: telefon, e-posta, görüntülü görüşme, mesaj veya yüz yüze</td><td class="c">Belirtilmemiş</td><td class="c">Belirtilmemiş</td><td>Uygulama içi özel mesaj; alıcı kimlerin yazabileceğini seçer</td></tr>
+    <tr><td>Gerçek zamanlı grup sohbeti</td><td class="c">Belirtilmemiş</td><td class="c">Belirtilmemiş</td><td class="c">Belirtilmemiş</td><td>Var (türe özgü canlı odalar)</td></tr>
+    <tr><td>Destek veren kişinin doğrulanması</td><td>Mentor adayları personel tarafından taranır ve çevrim içi eğitim alır</td><td class="c">Belirtilmemiş</td><td class="c">Belirtilmemiş</td><td>“İyileşen” rozeti moderatör onayıyla doğrulanır</td></tr>
+    <tr><td>Takma ad / anonim katılım</td><td class="c">Belirtilmemiş</td><td>Açık kimlikle ya da anonim katılım mümkün</td><td class="c">Belirtilmemiş</td><td>Takma ad; gerçek ad zorunlu değil</td></tr>
+    <tr><td>Mobil uygulama</td><td class="c">Belirtilmemiş</td><td>iOS ve Android uygulaması var</td><td class="c">Belirtilmemiş</td><td>Android test sürümü; iOS için aynı kod tabanı</td></tr>
+    <tr><td>Tıbbi tavsiye</td><td>Mentorlar tıbbi tavsiye vermez</td><td class="c">Belirtilmemiş</td><td class="c">Belirtilmemiş</td><td>Verilmez; uyarı metinleri var</td></tr>
+    <tr><td>Arayüz dili</td><td>İngilizce</td><td>İngilizce</td><td>İngilizce</td><td>Türkçe</td></tr>
   </table>
   <div class="cap">Tablo 1. Benzer sistemlerle karşılaştırma</div>
-  <p>Karşılaştırma, mevcut platformların ya birebir eşleşmeye (Imerman Angels) ya da forum/topluluk modeline (CSN, Macmillan, Belong) odaklandığını göstermektedir. OnkoBağ bu iki modeli tek bir mobil uygulamada birleştirmekte, iyileşen statüsünü moderatör onayıyla doğrulamakta ve Türkçe konuşan, KVKK kapsamındaki kullanıcılar için tasarlanmış olmasıyla ayrışmaktadır.</p>
+  <p>Karşılaştırma, incelenen platformların ya birebir eşleştirmeye (Imerman Angels) ya da hastalığa özgü çevrim içi topluluk modeline (Inspire, Smart Patients) dayandığını göstermektedir. OnkoBağ bu iki modeli tek bir mobil uygulamada birleştirmekte, iyileşen statüsünü moderatör onayıyla doğrulamakta ve Türkçe konuşan kullanıcılar için KVKK gözetilerek tasarlanmaktadır.</p>
 </section>
 
 <!-- 3 -->
@@ -166,7 +166,7 @@ code { font-family: Consolas, monospace; font-size: 9pt; background: #f4f2f8; pa
     <tr><td>Aktif tedavideki hasta</td><td>Kendi türünü yaşamış kişilere soru sormak, gerçek deneyimlerle umut bulmak, sağlık bilgisinin güvende kalması</td></tr>
     <tr><td>İyileşen kişi</td><td>Deneyimini paylaşarak destek olmak, kendi türündeki hastalara ulaşmak, kimin mesaj atabileceğini kontrol etmek</td></tr>
     <tr><td>Moderatör / yönetici</td><td>Şikayetleri hızla incelemek, içerik gizlemek, kullanıcı uyarmak/askıya almak, iyileşen başvurularını onaylamak</td></tr>
-    <tr><td>Uygulama mağazaları, KVKK</td><td>Kullanıcı içeriği politikalarına, hesap silme ve veri koruma yükümlülüklerine uyum</td></tr>
+    <tr><td>Mevzuat ve platform kuralları</td><td>KVKK’ya ve App Store / Google Play kullanıcı içeriği, hesap silme ve gizlilik kurallarına uyum</td></tr>
   </table>
 
   <h3>3.2 İşlevsel gereksinimler</h3>
@@ -207,7 +207,7 @@ code { font-family: Consolas, monospace; font-size: 9pt; background: #f4f2f8; pa
 <section class="cont">
   <h2>4. Önerilen Çözüm ve Tasarım</h2>
   <h3>4.1 Mimari</h3>
-  <p>Sistem üç katmandan oluşur: React Native (Expo) ile yazılmış mobil istemci, Node.js/Express üzerinde çalışan REST API ve aynı süreçteki Socket.io gerçek zamanlı sunucusu, ve PostgreSQL veritabanı. İstemci veriyi REST API ile alıp gönderir; sohbet mesajları, “yazıyor” göstergesi ve uygulama içi bildirimler Socket.io bağlantısı üzerinden anlık iletilir. Uygulama kapalıyken bildirimler Expo Push servisi aracılığıyla Firebase Cloud Messaging (Android) ve APNs (iOS) üzerinden telefona ulaşır.</p>
+  <p>Sistem üç katmandan oluşur: React Native (Expo) ile yazılmış mobil istemci, Node.js/Express üzerinde çalışan REST API ve aynı süreçteki Socket.io gerçek zamanlı sunucusu, ve PostgreSQL veritabanı. İstemci veriyi REST API ile alıp gönderir; sohbet mesajları, “yazıyor” göstergesi ve uygulama içi bildirimler Socket.io bağlantısı üzerinden anlık iletilir. Uygulama kapalıyken bildirimler Expo Push servisi aracılığıyla Android’de Firebase Cloud Messaging üzerinden telefona ulaşır; iOS sürümünde aynı servis APNs’i kullanacaktır.</p>
   <figure>
   <svg viewBox="0 0 680 300" width="100%" style="font-family:'Segoe UI',sans-serif;font-size:11px">
     <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker></defs>
@@ -215,7 +215,7 @@ code { font-family: Consolas, monospace; font-size: 9pt; background: #f4f2f8; pa
     <rect x="10" y="40" width="170" height="190" rx="10" fill="#f1ecfa" stroke="#6b3fb8"/>
     <text x="95" y="62" text-anchor="middle" font-weight="700" font-size="12.5">Mobil uygulama</text>
     <text x="95" y="78" text-anchor="middle" fill="#555">React Native · Expo SDK 58</text>
-    <g fill="#333"><text x="24" y="104">• Expo Router (ekranlar)</text><text x="24" y="122">• React Query (önbellek)</text><text x="24" y="140">• socket.io-client</text><text x="24" y="158">• SecureStore (oturum)</text><text x="24" y="176">• expo-notifications</text><text x="24" y="194">• Gesture Handler / Reanimated</text><text x="24" y="214" fill="#6b3fb8">Android (APK/AAB) · iOS</text></g>
+    <g fill="#333"><text x="24" y="104">• Expo Router (ekranlar)</text><text x="24" y="122">• React Query (önbellek)</text><text x="24" y="140">• socket.io-client</text><text x="24" y="158">• SecureStore (oturum)</text><text x="24" y="176">• expo-notifications</text><text x="24" y="194">• Gesture Handler / Reanimated</text><text x="24" y="214" fill="#6b3fb8">Android (APK) · iOS hedefi</text></g>
     <!-- cloudflare -->
     <rect x="222" y="100" width="70" height="70" rx="8" fill="#fff6e6" stroke="#d8962a"/>
     <text x="257" y="128" text-anchor="middle" font-weight="600">Render</text><text x="257" y="144" text-anchor="middle" fill="#555">TLS</text><text x="257" y="158" text-anchor="middle" fill="#555" font-size="9.5">Cloudflare</text>
@@ -232,7 +232,7 @@ code { font-family: Consolas, monospace; font-size: 9pt; background: #f4f2f8; pa
     <text x="430" y="238" text-anchor="middle" fill="#2f9a6a">Prisma ORM</text>
     <!-- db -->
     <path d="M580 100 a45 12 0 0 0 90 0 v80 a45 12 0 0 1 -90 0 z" fill="#f1ecfa" stroke="#6b3fb8"/><ellipse cx="625" cy="100" rx="45" ry="12" fill="#e4dbf5" stroke="#6b3fb8"/>
-    <text x="625" y="135" text-anchor="middle" font-weight="700">PostgreSQL 16</text><text x="625" y="151" text-anchor="middle" fill="#555">25 tablo</text><text x="625" y="166" text-anchor="middle" fill="#555">CHECK kısıtları</text>
+    <text x="625" y="135" text-anchor="middle" font-weight="700">PostgreSQL 16</text><text x="625" y="151" text-anchor="middle" fill="#555">24 tablo</text><text x="625" y="166" text-anchor="middle" fill="#555">CHECK kısıtları</text>
     <!-- oklar -->
     <line x1="182" y1="125" x2="220" y2="125" stroke="#555" marker-end="url(#a)" marker-start="url(#a)"/><text x="201" y="117" text-anchor="middle" font-size="9.5">HTTPS</text>
     <line x1="182" y1="150" x2="220" y2="150" stroke="#555" marker-end="url(#a)" marker-start="url(#a)"/><text x="201" y="163" text-anchor="middle" font-size="9.5">WSS</text>
@@ -245,10 +245,10 @@ code { font-family: Consolas, monospace; font-size: 9pt; background: #f4f2f8; pa
   </svg>
   <figcaption>Şekil 1. OnkoBağ sistem mimarisi</figcaption>
   </figure>
-  <p>Backend, her biri kendi route, servis ve doğrulama şemasına sahip on modüle ayrılmıştır. İstek gövdeleri zod şemalarıyla doğrulanır; hatalar tek bir hata işleyicide Türkçe mesajlara ve kararlı hata kodlarına (ör. <code>DM_NOT_ALLOWED</code>) dönüştürülür. Kimlik doğrulama 15 dakikalık erişim anahtarı ve veritabanında hash’i tutulan, cihaz bazlı yenileme anahtarıyla yapılır; yenileme anahtarı her kullanımda döndürülür (rotation). Yüklenen görseller, bulut ortamındaki diskin kalıcı olmaması nedeniyle veritabanında saklanır ve yalnızca HMAC ile imzalanmış, süreli bağlantılarla sunulur; imza yalnızca içeriği görme yetkisi olan kullanıcıya verilir.</p>
+  <p>Backend, her biri kendi route, servis ve doğrulama şemasına sahip on modüle ayrılmıştır. İstek gövdeleri zod şemalarıyla doğrulanır; hatalar tek bir hata işleyicide Türkçe mesajlara ve kararlı hata kodlarına (ör. <code>DM_NOT_ALLOWED</code>) dönüştürülür. Kimlik doğrulama 15 dakikalık erişim anahtarı ve veritabanında yalnızca hash’i tutulan yenileme anahtarıyla yapılır; yenileme anahtarı her kullanımda döndürülür (rotation). Yüklenen görseller, bulut ortamındaki diskin kalıcı olmaması nedeniyle veritabanında saklanır ve yalnızca HMAC ile imzalanmış, süreli bağlantılarla sunulur; imza yalnızca içeriği görme yetkisi olan kullanıcıya verilir.</p>
 
   <h3>4.2 Veri modeli</h3>
-  <p>Veri modeli PostgreSQL üzerinde Prisma ile 25 tablo olarak tasarlanmıştır. Temel tasarım kararları: (i) sistem yetkisi (<code>USER/MODERATOR/ADMIN</code>) ile hastalık durumu (<code>ACTIVE_TREATMENT/SURVIVOR</code>) ayrı tutulur; (ii) kullanıcı birden fazla kanser türü profiline sahip olabilir; (iii) içerikler durum alanıyla gizlenir, silinen içeriklerin metni ve medyası ise kalıcı olarak temizlenir; (iv) Prisma’nın ifade edemediği kurallar (kendini takip edememe, tek ana profil, tür başına tek varsayılan oda, medyanın tek hedefe bağlanması) SQL <code>CHECK</code> kısıtları ve kısmi benzersiz indekslerle veritabanı düzeyinde güvenceye alınır.</p>
+  <p>Veri modeli PostgreSQL üzerinde Prisma ile 24 tablo olarak tasarlanmıştır. Temel tasarım kararları: (i) sistem yetkisi (<code>USER/MODERATOR/ADMIN</code>) ile hastalık durumu (<code>ACTIVE_TREATMENT/SURVIVOR</code>) ayrı tutulur; (ii) kullanıcı birden fazla kanser türü profiline sahip olabilir; (iii) içerikler durum alanıyla gizlenir, silinen içeriklerin metni ve medyası ise kalıcı olarak temizlenir; (iv) Prisma’nın ifade edemediği kurallar (kendini takip edememe, tek ana profil, tür başına tek varsayılan oda, medyanın tek hedefe bağlanması) SQL <code>CHECK</code> kısıtları ve kısmi benzersiz indekslerle veritabanı düzeyinde güvenceye alınır.</p>
   <figure>
   <svg viewBox="0 0 680 298" width="100%" style="font-family:'Segoe UI',sans-serif;font-size:10.5px">
     <g stroke="#6b3fb8" fill="#f7f4fc">
@@ -287,13 +287,13 @@ code { font-family: Consolas, monospace; font-size: 9pt; background: #f4f2f8; pa
 
   <h3>4.3 Seçilen teknolojiler ve gerekçeleri</h3>
   <table>
-    <tr><th style="width:20%">Katman</th><th style="width:22%">Seçim</th><th>Gerekçe ve değerlendirilen alternatif</th></tr>
-    <tr><td>Mobil</td><td>React Native + Expo (Expo Router)</td><td>Tek kod tabanıyla Android ve iOS; Expo Go ile cihazda anında deneme; EAS Build ile mağaza paketleri. Alternatif Flutter, Dart öğrenme maliyeti ve JavaScript’in backend ile ortak dil olması nedeniyle tercih edilmedi.</td></tr>
+    <tr><th style="width:20%">Katman</th><th style="width:22%">Seçim</th><th>Gerekçe</th></tr>
+    <tr><td>Mobil</td><td>React Native + Expo (Expo Router) [19]</td><td>Tek kod tabanından Android ve iOS sürümü üretilebilir; backend ile aynı dil (JavaScript); Expo Go ile telefonda anında deneme; EAS Build ile Android APK.</td></tr>
     <tr><td>Durum yönetimi</td><td>React Query v5</td><td>Sunucu verisinin önbelleklenmesi, iyimser güncelleme (beğeni ve yorumların anında görünmesi), sonsuz kaydırma.</td></tr>
-    <tr><td>Backend</td><td>Node.js + Express 4</td><td>Olgun ekosistem, mobil ile aynı dil; modüler yapı kolayca test edilebilir. Alternatif NestJS, proje ölçeği için fazla katmanlı bulundu.</td></tr>
-    <tr><td>Gerçek zamanlı iletişim</td><td>Socket.io</td><td>Oda kavramı kanser türü odalarıyla birebir örtüşür; otomatik yeniden bağlanma ve WebSocket [20] desteklemeyen ağlarda yedek taşıma sağlar.</td></tr>
-    <tr><td>Veritabanı</td><td>PostgreSQL 16 + Prisma</td><td>İlişkisel bütünlük, CHECK ve kısmi indeks desteği; Prisma ile tip güvenli sorgular ve sürümlü migration. Alternatif MongoDB, takip, engelleme ve şikayet gibi yoğun ilişkiler nedeniyle elendi.</td></tr>
-    <tr><td>Kimlik doğrulama</td><td>JWT [19] + bcrypt, Google/Apple</td><td>Durumsuz erişim anahtarı Socket.io bağlantısında da kullanılabilir; sosyal giriş kayıt sürtünmesini azaltır.</td></tr>
+    <tr><td>Backend</td><td>Node.js + Express 4</td><td>Yaygın kullanılan, sade bir web çatısı; mobil ile aynı dil; modüllere ayrılmış yapı supertest ile kolayca test edilebilir.</td></tr>
+    <tr><td>Gerçek zamanlı iletişim</td><td>Socket.io [21]</td><td>WebSocket [18] üzerinde çalışır; “oda” kavramı kanser türü odalarıyla doğrudan örtüşür; bağlantı koptuğunda otomatik yeniden bağlanır.</td></tr>
+    <tr><td>Veritabanı</td><td>PostgreSQL 16 + Prisma [20]</td><td>İlişkisel bütünlük, CHECK ve kısmi indeks desteği; Prisma ile şemadan üretilen istemci ve sürümlü migration. Takip, engelleme, şikayet gibi çok sayıda ilişki içeren veri modeline ilişkisel veritabanı uygundur.</td></tr>
+    <tr><td>Kimlik doğrulama</td><td>JWT [17] + bcrypt, Google/Apple</td><td>Durumsuz erişim anahtarı Socket.io bağlantısında da kullanılabilir; sosyal giriş kayıt sürtünmesini azaltır.</td></tr>
     <tr><td>Barındırma</td><td>Render + GitHub</td><td>Git’e gönderimle otomatik dağıtım, yönetilen PostgreSQL ve ücretsiz TLS; blueprint dosyasıyla tekrarlanabilir kurulum.</td></tr>
     <tr><td>Test</td><td>node:test + supertest</td><td>Ek bağımlılık gerektirmeyen yerleşik test koşucusu; gerçek PostgreSQL test veritabanına karşı uçtan uca API testleri.</td></tr>
   </table>
@@ -301,8 +301,8 @@ code { font-family: Consolas, monospace; font-size: 9pt; background: #f4f2f8; pa
   <h3>4.4 Projenin özgün yönleri</h3>
   <ul>
     <li><b>Türe özgü, ölçeklenen odalar:</b> Her kanser türü için otomatik oluşturulan odalar kapasiteye ulaştığında aynı tür altında yeni oda açılır; kullanıcı profilindeki türlere göre odalara otomatik yerleştirilir.</li>
-    <li><b>Hasta–iyileşen eşleşmesi ve doğrulanmış rozet:</b> Aktif tedavideki kullanıcıya aynı türü atlatmış kişiler önerilir; iyileşen statüsü moderatör onayıyla “doğrulanmış” rozete dönüşür. Mesajlardaki rozet, kullanıcının karşısındakinin deneyimini anlamasını sağlar.</li>
-    <li><b>Kırılgan kullanıcıya göre moderasyon:</b> “Kendine zarar verme” ve “yanlış sağlık bilgisi” şikayet nedenleri, öncelikli moderatör bildirimi, 112 yönlendirmesi ve tüm moderatör işlemlerinin kayıt altına alınması.</li>
+    <li><b>Hasta–iyileşen eşleşmesi ve doğrulanmış rozet:</b> Aktif tedavideki kullanıcıya aynı türü atlatmış kişiler önerilir; iyileşen statüsü moderatör onayıyla “doğrulanmış” rozete dönüşür. Sohbet mesajlarında gönderenin iyileşen ya da tedavide olduğu gösterilir.</li>
+    <li><b>Kırılgan kullanıcıya göre moderasyon:</b> “Kendine zarar verme” ve “yanlış sağlık bilgisi” şikayet nedenleri, bu şikayetlerin moderatörlere anında iletilmesi, şikayet ekranında 112’yi arama düğmesi ve tüm moderatör işlemlerinin kayıt altına alınması.</li>
     <li><b>Mahremiyet odaklı tasarım:</b> Takma ad, TC kimlik numarası tutulmaması, kullanıcı tarafından ayarlanan mesaj izni, içeriğe göre yetkilendirilmiş ve süreli imzalı görsel bağlantıları, uygulama içi hesap silme ve veri kopyası talebi.</li>
   </ul>
 </section>
@@ -313,15 +313,14 @@ code { font-family: Consolas, monospace; font-size: 9pt; background: #f4f2f8; pa
   <h3>5.1 İş paketleri</h3>
   <table>
     <tr><th style="width:9%">İP</th><th style="width:30%">İş paketi</th><th>Çıktılar</th><th style="width:15%">Durum</th></tr>
-    <tr><td>İP-1</td><td>Analiz, konu onayı ve veri modeli</td><td>Danışman görüşmesi, kapsam, 25 tabloluk şema, ER diyagramı</td><td class="yes">Tamamlandı</td></tr>
+    <tr><td>İP-1</td><td>Analiz, konu onayı ve veri modeli</td><td>Danışman görüşmesi, kapsam, 24 tabloluk şema, ER diyagramı</td><td class="yes">Tamamlandı</td></tr>
     <tr><td>İP-2</td><td>Backend çekirdeği</td><td>Kimlik doğrulama, kullanıcı, kanser türü, oda, özel mesaj, gönderi, medya modülleri; Socket.io</td><td class="yes">Tamamlandı</td></tr>
     <tr><td>İP-3</td><td>Moderasyon ve güvenlik</td><td>Şikayet, engelleme, moderatör paneli API’si, hız sınırları, imzalı medya, KVKK denetimi</td><td class="yes">Tamamlandı</td></tr>
     <tr><td>İP-4</td><td>Mobil uygulama</td><td>Tüm temel ekranlar, Google/Apple ile giriş, moderasyon ekranları, tam ekran görsel</td><td class="yes">Tamamlandı</td></tr>
-    <tr><td>İP-5</td><td>Dağıtım</td><td>Render’da backend ve veritabanı, EAS ile Android APK, telefon bildirimleri</td><td class="yes">Tamamlandı</td></tr>
+    <tr><td>İP-5</td><td>Dağıtım</td><td>Render’da backend ve veritabanı, EAS ile Android APK, telefon bildirimi altyapısı</td><td class="yes">Tamamlandı</td></tr>
     <tr><td>İP-6</td><td>Dokümantasyon ve teslimler</td><td>Proje web sitesi, öneri/tasarım raporu, aylık raporlar, final raporu</td><td class="part">Sürüyor</td></tr>
     <tr><td>İP-7</td><td>Kullanıcı testleri ve iyileştirme</td><td>Gönüllü kullanıcılarla kullanılabilirlik testi, geri bildirimlerin uygulanması</td><td>BIL402</td></tr>
-    <tr><td>İP-8</td><td>Yeni özellikler</td><td>İçerik içi arama, otomatik içerik filtresi, kullanılmayan medyanın periyodik temizliği, mobil testler</td><td>BIL402</td></tr>
-    <tr><td>İP-9</td><td>Mağaza yayını</td><td>Hukuki metinlerin gözden geçirilmesi, VERBİS değerlendirmesi, Google Play ve App Store başvurusu</td><td>BIL402</td></tr>
+    <tr><td>İP-8</td><td>Yeni özellikler</td><td>Otomatik içerik filtresi, kullanılmayan görsellerin periyodik temizliği, kritik mobil akışların testleri</td><td>BIL402</td></tr>
   </table>
 
   <h3>5.2 Zaman çizelgesi (BIL402 sonuna kadar)</h3>
@@ -329,40 +328,38 @@ code { font-family: Consolas, monospace; font-size: 9pt; background: #f4f2f8; pa
     <tr><th style="width:30%">İş paketi</th><th>Kas<br>2026</th><th>Ara</th><th>Oca<br>2027</th><th>Şub</th><th>Mar</th><th>Nis</th><th>May</th><th>Haz</th></tr>
     <tr><td>İP-1 Analiz ve veri modeli</td><td class="b"></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
     <tr><td>İP-2 Backend çekirdeği</td><td class="b"></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
-    <tr><td>İP-3 Moderasyon ve güvenlik</td><td class="b"></td><td class="b"></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
-    <tr><td>İP-4 Mobil uygulama</td><td class="b"></td><td class="b"></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td>İP-3 Moderasyon ve güvenlik</td><td class="b"></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td>İP-4 Mobil uygulama</td><td class="b"></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
     <tr><td>İP-5 Dağıtım</td><td class="b"></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
     <tr><td>İP-6 Dokümantasyon ve teslimler</td><td class="b"></td><td class="b"></td><td class="b"></td><td></td><td></td><td></td><td class="b"></td><td class="b"></td></tr>
     <tr><td>İP-7 Kullanıcı testleri</td><td></td><td></td><td></td><td class="g"></td><td class="g"></td><td class="g"></td><td></td><td></td></tr>
     <tr><td>İP-8 Yeni özellikler</td><td></td><td></td><td></td><td class="g"></td><td class="g"></td><td class="g"></td><td class="g"></td><td></td></tr>
-    <tr><td>İP-9 Mağaza yayını</td><td></td><td></td><td></td><td></td><td></td><td></td><td class="g"></td><td class="g"></td></tr>
-    <tr><td><b>Kilometre taşları</b></td><td></td><td class="m"></td><td class="m"></td><td></td><td></td><td class="m"></td><td></td><td class="m"></td></tr>
+    <tr><td><b>Kilometre taşları</b></td><td></td><td class="m"></td><td class="m"></td><td></td><td></td><td></td><td></td><td></td></tr>
   </table>
-  <div class="cap">Tablo 2. Zaman çizelgesi. Mor: BIL401, yeşil: BIL402, sarı: kilometre taşı — Vize teslimi (15 Aralık 2026), Final raporu (10 Ocak 2027), BIL402 ara değerlendirme (Nisan 2027), BIL402 final teslimi (Haziran 2027).</div>
+  <div class="cap">Tablo 2. Zaman çizelgesi. Mor: BIL401, yeşil: BIL402, sarı: kilometre taşı — Vize teslimi (15 Aralık 2026), Final raporu (10 Ocak 2027). BIL402 dönemine ait aylar plandır; teslim tarihleri dersin takvimine göre eklenecektir.</div>
 
   <h3>5.3 Görev dağılımı</h3>
-  <p>Proje tek öğrenci tarafından yürütülmektedir. Tasarım, backend ve mobil geliştirme, test, dağıtım ve dokümantasyonun tamamı Şerif Berke Karaman tarafından yapılmaktadır. Danışman Doç. Dr. Abdullah Çalışkan kapsamın onaylanması, ara değerlendirmeler ve rapor geri bildirimlerinden sorumludur. Kullanıcı testlerinde gönüllü test kullanıcılarından geri bildirim alınmaktadır. Görevler GitHub Issues üzerinde etiket (<code>backend</code>, <code>mobil</code>, <code>güvenlik</code>, <code>test</code> …) ve kilometre taşlarına bağlanarak izlenmekte, tamamlanan her iş ilgili commit ile ilişkilendirilmektedir.</p>
+  <p>Proje tek öğrenci tarafından yürütülmektedir. Tasarım, backend ve mobil geliştirme, test, dağıtım ve dokümantasyonun tamamı Şerif Berke Karaman tarafından yapılmaktadır. Projenin danışmanı Doç. Dr. Abdullah Çalışkan’dır. İş paketleri GitHub Issues üzerinde etiketlerle (<code>backend</code>, <code>mobil</code>, <code>güvenlik</code>, <code>test</code> …) ve kilometre taşlarıyla (Vize Teslimi, Final Raporu) izlenmektedir.</p>
 
   <h3>5.4 Risk tablosu</h3>
   <table>
     <tr><th style="width:28%">Risk</th><th style="width:10%">Olasılık</th><th style="width:9%">Etki</th><th>Önlem</th></tr>
-    <tr><td>Kullanıcının kendine zarar verme eğilimi göstermesi</td><td class="lvl-o">Orta</td><td class="lvl-y">Yüksek</td><td>Öncelikli şikayet nedeni, moderatörlere anında bildirim, 112 yönlendirmesi; topluluk kuralları.</td></tr>
-    <tr><td>Yanlış sağlık bilgisi veya “mucize tedavi” satışı</td><td class="lvl-y">Yüksek</td><td class="lvl-y">Yüksek</td><td>“Tıbbi tavsiye verilmez” uyarısı, şikayet nedeni, içerik gizleme ve askıya alma; BIL402’de otomatik anahtar kelime filtresi.</td></tr>
+    <tr><td>Kullanıcının kendine zarar verme eğilimi göstermesi</td><td class="lvl-o">Orta</td><td class="lvl-y">Yüksek</td><td>“Kendine zarar verme riski” şikayet nedeni, moderatörlere anında bildirim, şikayet ekranında ve kullanım koşullarında 112 yönlendirmesi.</td></tr>
+    <tr><td>Yanlış veya tehlikeli sağlık bilgisi paylaşılması</td><td class="lvl-y">Yüksek</td><td class="lvl-y">Yüksek</td><td>“Tıbbi tavsiye verilmez” uyarısı, şikayet nedeni, içerik gizleme, uyarma ve askıya alma; BIL402’de otomatik içerik filtresi.</td></tr>
     <tr><td>Sağlık verisinin sızması / yetkisiz erişim</td><td class="lvl-d">Düşük</td><td class="lvl-y">Yüksek</td><td>Takma ad, hash’lenmiş anahtarlar, yetkiye bağlı imzalı medya, hız sınırları, güvenlik testleri.</td></tr>
-    <tr><td>Kişinin sahte “iyileşen” olarak görünmesi</td><td class="lvl-o">Orta</td><td class="lvl-o">Orta</td><td>Doğrulanmış rozet yalnızca moderatör onayıyla; rozetsiz iyileşen ayrı gösterilir.</td></tr>
-    <tr><td>Mağaza başvurusunun reddedilmesi</td><td class="lvl-o">Orta</td><td class="lvl-o">Orta</td><td>Kullanıcı içeriği, hesap silme ve gizlilik şartlarının baştan karşılanması; test sürümleriyle önceden deneme.</td></tr>
-    <tr><td>Ücretsiz bulut planının sınırları (uyku, kaynak)</td><td class="lvl-y">Yüksek</td><td class="lvl-d">Düşük</td><td>İlk istekte uyanma süresi için istemcide yeniden deneme; gerekirse ücretli plana geçiş.</td></tr>
-    <tr><td>Yeterli test kullanıcısına ulaşılamaması</td><td class="lvl-o">Orta</td><td class="lvl-o">Orta</td><td>APK’nın QR kodla kolay dağıtımı, danışman ve çevre aracılığıyla gönüllü bulma, örnek senaryolarla test.</td></tr>
+    <tr><td>Kişinin sahte “iyileşen” olarak görünmesi</td><td class="lvl-o">Orta</td><td class="lvl-o">Orta</td><td>Doğrulanmış iyileşen rozeti yalnızca moderatör onayıyla verilir; sahte hesap için “kimliğe bürünme” şikayet nedeni.</td></tr>
+    <tr><td>Ücretsiz bulut planının sınırları (boşta kalınca uyuma, sınırlı kaynak)</td><td class="lvl-y">Yüksek</td><td class="lvl-d">Düşük</td><td>Kullanıcı sayısı arttığında ücretli plana geçiş; altyapı blueprint dosyasında tanımlı olduğundan taşınması kolaydır.</td></tr>
+    <tr><td>Yeterli test kullanıcısına ulaşılamaması</td><td class="lvl-o">Orta</td><td class="lvl-o">Orta</td><td>APK’nın QR kodla kolay paylaşımı; gönüllü bulunamazsa örnek senaryolarla test.</td></tr>
     <tr><td>Tek geliştirici nedeniyle zaman yetmezliği</td><td class="lvl-o">Orta</td><td class="lvl-o">Orta</td><td>Çekirdek özelliklerin BIL401’de bitirilmesi; BIL402 işlerinin önceliklendirilmesi.</td></tr>
   </table>
 
   <h3>5.5 Test ve kalite planı</h3>
   <ul>
     <li><b>Otomatik entegrasyon testleri:</b> Backend’in tüm modülleri node:test ve supertest ile gerçek bir PostgreSQL test veritabanına karşı test edilmektedir (rapor tarihinde 107 test). Kimlik doğrulama, oda kapasitesi, mesaj izni, engelleme, moderasyon yetkileri, medya erişim yetkisi, hız sınırları ve token doğrulaması gibi güvenlik senaryoları ayrı test dosyalarında yer alır.</li>
-    <li><b>Güvenlik denetimi:</b> OWASP Mobile Top 10 [14] başlıklarına göre manuel inceleme; rol yükseltme, başkasının içeriğini düzenleme/silme, yetkisiz medya erişimi ve kaba kuvvet denemeleri için negatif testler.</li>
-    <li><b>Manuel cihaz testleri:</b> Her sürümde Android (APK) ve Expo Go üzerinde kayıt, sohbet, mesajlaşma, gönderi ve bildirim akışlarının kontrol listesiyle denenmesi.</li>
+    <li><b>Güvenlik denetimi:</b> BIL401’de yapılan denetimde kendine rol atama, başkasının içeriğini düzenleme/silme, yetkisiz görsel erişimi ve kaba kuvvet denemeleri incelenmiş, bulunan açıklar kapatılıp testlere eklenmiştir. BIL402’de denetim OWASP Mobile Top 10 [13] başlıklarına göre tekrarlanacaktır.</li>
+    <li><b>Cihaz üzerinde elle test:</b> Kayıt, sohbet, mesajlaşma, gönderi ve bildirim akışları Android test sürümü (APK) ve Expo Go üzerinde denenmektedir.</li>
     <li><b>Kullanılabilirlik testi (BIL402):</b> Gönüllü kullanıcılarla görev tabanlı test (kayıt ol, odaya mesaj yaz, iyileşen bul, içerik şikayet et), görev tamamlama oranı ve geri bildirim formu.</li>
-    <li><b>Kalite kuralları:</b> Her özellik kendi commit’inde, açıklayıcı Türkçe commit mesajıyla; hatalar GitHub Issues’ta kayıt altına alınır; ana dala gönderilen her değişiklik testlerden geçtikten sonra Render’a otomatik dağıtılır.</li>
+    <li><b>Sürüm kontrolü ve dağıtım:</b> Değişiklikler açıklayıcı Türkçe commit mesajlarıyla GitHub’a gönderilir; testler gönderimden önce yerelde çalıştırılır; ana dala gönderilen değişiklikler Render tarafından otomatik olarak dağıtılır.</li>
   </ul>
 </section>
 
@@ -375,10 +372,10 @@ code { font-family: Consolas, monospace; font-size: 9pt; background: #f4f2f8; pa
     <tr><td>Expo Router, React Query</td><td>Dosya tabanlı yönlendirme, korumalı ekran grupları; sunucu verisinin önbelleklenmesi ve iyimser güncellemeyle beğeni/yorum/gönderinin anında görünmesi.</td></tr>
     <tr><td>Socket.io</td><td>JWT ile kimliği doğrulanmış bağlantılar, oda yayınları, “yazıyor” göstergesi, okunmamış sayaçlarının anlık güncellenmesi.</td></tr>
     <tr><td>Prisma ve SQL kısıtları</td><td>Şema tasarımı, migration yönetimi, Prisma’nın desteklemediği CHECK ve kısmi indekslerin ham SQL migration ile eklenmesi.</td></tr>
-    <tr><td>EAS Build ve uygulama imzalama</td><td>Development build, APK ve mağaza paketleri; ortama göre API adresi; Firebase (FCM) ve APNs ile telefon bildirimleri.</td></tr>
+    <tr><td>EAS Build ve uygulama imzalama</td><td>Development build ve Android APK üretimi; ortama göre API adresi; Expo Push ve Firebase Cloud Messaging ile telefon bildirimleri.</td></tr>
     <tr><td>Render, Cloudflare</td><td>Blueprint ile altyapının kod olarak tanımlanması, Git’e gönderimle dağıtım, proxy arkasında gerçek istemci IP’sinin doğru tespiti.</td></tr>
     <tr><td>Gesture Handler, Reanimated</td><td>İki parmakla yakınlaştırma, kaydırma ve çift dokunma hareketlerinin UI iş parçacığında akıcı çalıştırılması.</td></tr>
-    <tr><td>Güvenlik teknikleri</td><td>HMAC ile imzalı süreli bağlantılar, hesap bazlı hız sınırı, JWT algoritma/issuer sabitleme, kullanıcı varlığını sızdırmayan sabit süreli giriş kontrolü.</td></tr>
+    <tr><td>Güvenlik teknikleri</td><td>HMAC ile imzalı süreli bağlantılar, hesap bazlı hız sınırı, JWT algoritma/issuer sabitleme, kayıtlı olmayan e-posta adreslerinde de şifre karşılaştırması yapılarak hesabın var olup olmadığının yanıt süresinden anlaşılmasının önlenmesi.</td></tr>
     <tr><td>GitHub Actions ve Pages</td><td>Proje web sitesinin otomatik derlenip yayınlanması.</td></tr>
   </table>
 
@@ -397,29 +394,27 @@ code { font-family: Consolas, monospace; font-size: 9pt; background: #f4f2f8; pa
 <section class="cont">
   <h2>7. Kaynakça</h2>
   <ol class="refs">
-    <li>Bray F, Laversanne M, Sung H, et al. Global cancer statistics 2022: GLOBOCAN estimates of incidence and mortality worldwide for 36 cancers in 185 countries. <i>CA: A Cancer Journal for Clinicians</i>. 2024;74(3):229–263.</li>
-    <li>Mitchell AJ, Chan M, Bhatti H, et al. Prevalence of depression, anxiety, and adjustment disorder in oncological, haematological, and palliative-care settings: a meta-analysis of 94 interview-based studies. <i>The Lancet Oncology</i>. 2011;12(2):160–174.</li>
+    <li>Bray F, Laversanne M, Sung H, Ferlay J, Siegel RL, Soerjomataram I, Jemal A. Global cancer statistics 2022: GLOBOCAN estimates of incidence and mortality worldwide for 36 cancers in 185 countries. <i>CA: A Cancer Journal for Clinicians</i>. 2024;74(3):229–263.</li>
+    <li>Mitchell AJ, Chan M, Bhatti H, Halton M, Grassi L, Johansen C, Meader N. Prevalence of depression, anxiety, and adjustment disorder in oncological, haematological, and palliative-care settings: a meta-analysis of 94 interview-based studies. <i>The Lancet Oncology</i>. 2011;12(2):160–174.</li>
     <li>Hoey LM, Ieropoli SC, White VM, Jefford M. Systematic review of peer-support programs for people with cancer. <i>Patient Education and Counseling</i>. 2008;70(3):315–337.</li>
     <li>Campbell HS, Phaneuf MR, Deane K. Cancer peer support programs—do they work? <i>Patient Education and Counseling</i>. 2004;55(1):3–15.</li>
-    <li>Dunn J, Steginga SK, Rosoman N, Millichap D. A review of peer support in the context of cancer. <i>Journal of Psychosocial Oncology</i>. 2003;21(2):55–67.</li>
     <li>Eysenbach G, Powell J, Englesakis M, Rizo C, Stern A. Health related virtual communities and electronic support groups: systematic review of the effects of online peer to peer interactions. <i>BMJ</i>. 2004;328(7449):1166.</li>
     <li>Meier A, Lyons EJ, Frydman G, Forlenza M, Rimer BK. How cancer survivors provide support on cancer-related Internet mailing lists. <i>Journal of Medical Internet Research</i>. 2007;9(2):e12.</li>
-    <li>Chou WYS, Oh A, Klein WMP. Addressing health-related misinformation on social media. <i>JAMA</i>. 2018;320(23):2417–2418.</li>
+    <li>Chou WS, Oh A, Klein WMP. Addressing health-related misinformation on social media. <i>JAMA</i>. 2018;320(23):2417–2418.</li>
     <li>Suarez-Lledo V, Alvarez-Galvez J. Prevalence of health misinformation on social media: systematic review. <i>Journal of Medical Internet Research</i>. 2021;23(1):e17187.</li>
     <li>6698 sayılı Kişisel Verilerin Korunması Kanunu. <i>Resmî Gazete</i>, 7 Nisan 2016, Sayı: 29677.</li>
     <li>Ziebland S, Wyke S. Health and illness in a connected world: how might sharing experiences on the internet affect people’s health? <i>The Milbank Quarterly</i>. 2012;90(2):219–249.</li>
-    <li>Apple Inc. App Store Review Guidelines. https://developer.apple.com/app-store/review/guidelines/ (erişim: Aralık 2026).</li>
-    <li>Google LLC. Google Play Developer Policy Center. https://play.google.com/about/developer-content-policy/ (erişim: Aralık 2026).</li>
-    <li>OWASP Foundation. OWASP Mobile Top 10 (2024). https://owasp.org/www-project-mobile-top-10/ (erişim: Aralık 2026).</li>
-    <li>Imerman Angels. One-on-one cancer support. https://imermanangels.org (erişim: Aralık 2026).</li>
-    <li>American Cancer Society. Cancer Survivors Network. https://csn.cancer.org (erişim: Aralık 2026).</li>
-    <li>Belong.life. Belong – Beating Cancer Together. https://belong.life (erişim: Aralık 2026).</li>
-    <li>Macmillan Cancer Support. Online Community. https://community.macmillan.org.uk (erişim: Aralık 2026).</li>
+    <li>Apple Inc. App Store Review Guidelines. https://developer.apple.com/app-store/review/guidelines/ (erişim: 8 Aralık 2026).</li>
+    <li>Google LLC. Google Play Developer Policy Center. https://play.google.com/about/developer-content-policy/ (erişim: 8 Aralık 2026).</li>
+    <li>OWASP Foundation. OWASP Mobile Top 10 (2024). https://owasp.org/www-project-mobile-top-10/ (erişim: 8 Aralık 2026).</li>
+    <li>Imerman Angels. https://imermanangels.org ve https://imermanangels.org/faq/ (erişim: 8 Aralık 2026).</li>
+    <li>Inspire. https://www.inspire.com (erişim: 8 Aralık 2026).</li>
+    <li>Smart Patients. https://www.smartpatients.com (erişim: 8 Aralık 2026).</li>
     <li>Jones M, Bradley J, Sakimura N. JSON Web Token (JWT). RFC 7519, IETF, 2015.</li>
     <li>Fette I, Melnikov A. The WebSocket Protocol. RFC 6455, IETF, 2011.</li>
-    <li>Expo. Expo Documentation. https://docs.expo.dev (erişim: Aralık 2026).</li>
-    <li>Prisma. Prisma ORM Documentation. https://www.prisma.io/docs (erişim: Aralık 2026).</li>
-    <li>Socket.IO. Socket.IO Documentation. https://socket.io/docs/v4/ (erişim: Aralık 2026).</li>
+    <li>Expo. Expo Documentation. https://docs.expo.dev (erişim: 8 Aralık 2026).</li>
+    <li>Prisma. Prisma ORM Documentation. https://www.prisma.io/docs (erişim: 8 Aralık 2026).</li>
+    <li>Socket.IO. Socket.IO Documentation. https://socket.io/docs/v4/ (erişim: 8 Aralık 2026).</li>
   </ol>
 </section>
 </body>
